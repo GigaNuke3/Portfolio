@@ -26,11 +26,13 @@ export default function SmoothScroll() {
     // through first (no preventDefault), which flashes the target before gliding.
     function onClick(e: MouseEvent) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
-      if (!link || link.hash.length < 2 || link.target === "_blank") return;
-      if (!scrollToTarget(link.hash)) return;
+      // getAttribute, not .hash: SVG <a> elements have no .hash
+      const link = (e.target as Element | null)?.closest('a[href^="#"]');
+      const hash = link?.getAttribute("href") ?? "";
+      if (!link || hash.length < 2 || link.getAttribute("target") === "_blank") return;
+      if (!scrollToTarget(hash)) return;
       e.preventDefault();
-      history.pushState(null, "", link.hash);
+      history.pushState(null, "", hash);
     }
     document.addEventListener("click", onClick);
 

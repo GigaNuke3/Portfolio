@@ -7,7 +7,7 @@ import SkillsSection from "@/components/SkillsSection";
 import Commissions from "@/components/Commissions";
 import Contact from "@/components/Contact";
 import RevealScope from "@/components/RevealScope";
-import RoomPlaque from "@/components/RoomPlaque";
+import FloorPlan from "@/components/FloorPlan";
 import Cursor from "@/components/Cursor";
 import CuratorConsole from "@/components/CuratorConsole";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -26,7 +26,7 @@ export default function Home() {
         <Commissions />
         <Contact />
       </RevealScope>
-      <RoomPlaque />
+      <FloorPlan />
       <CuratorConsole />
       <Cursor />
       <SmoothScroll />
