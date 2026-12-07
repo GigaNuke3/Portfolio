@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toggleIR } from "@/lib/ir";
+import { scrollToTarget } from "@/lib/scroll";
 
 const destinations: Record<string, string> = {
   "axie-flash": "#artifact-axie-flash",
@@ -39,9 +40,7 @@ function goTo(hash: string) {
   if (!el) return false;
   const record = el.querySelector("details");
   if (record) record.open = true;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  return true;
+  return scrollToTarget(el);
 }
 
 function run(input: string): string[] {
@@ -146,7 +145,7 @@ export default function CuratorConsole() {
           ` to close
         </button>
       </div>
-      <div ref={logRef} className="max-h-[35vh] overflow-y-auto whitespace-pre-wrap px-4 py-3">
+      <div ref={logRef} data-lenis-prevent className="max-h-[35vh] overflow-y-auto whitespace-pre-wrap px-4 py-3">
         {lines.map((line, i) => (
           <p key={i}>{line}</p>
         ))}

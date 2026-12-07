@@ -20,6 +20,7 @@ export default function VisitorGuide() {
       </button>
       <div
         id="visitor-guide"
+        data-lenis-prevent
         popover="auto"
         className="brutal-shadow m-auto w-[min(90vw,24rem)] border-4 border-ink bg-plaster p-6 text-left normal-case tracking-normal text-ink backdrop:bg-black/40"
       >

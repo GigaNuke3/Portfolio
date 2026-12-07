@@ -10,6 +10,7 @@ import RevealScope from "@/components/RevealScope";
 import RoomPlaque from "@/components/RoomPlaque";
 import Cursor from "@/components/Cursor";
 import CuratorConsole from "@/components/CuratorConsole";
+import SmoothScroll from "@/components/SmoothScroll";
 
 // The tour route: Entrance → Artist → Works → Archive → Collection → Commissions → Desk.
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
       <RoomPlaque />
       <CuratorConsole />
       <Cursor />
+      <SmoothScroll />
     </main>
   );
 }

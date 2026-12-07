@@ -16,6 +16,7 @@ export default function ExhibitDialog({ exhibit, onClose }: { exhibit: Exhibit |
   return (
     <dialog
       ref={ref}
+      data-lenis-prevent
       onClose={onClose}
       onClick={(e) => e.target === ref.current && ref.current.close()}
       className="pointer-events-auto m-auto w-[min(90vw,32rem)] border-4 border-ink bg-plaster p-0 text-ink backdrop:bg-black/70"
