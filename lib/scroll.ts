@@ -11,8 +11,12 @@ export function setLenis(instance: Lenis | null) {
 export function scrollToTarget(target: string | HTMLElement): boolean {
   const el = typeof target === "string" ? document.getElementById(target.replace(/^#/, "")) : target;
   if (!el) return false;
-  if (lenis) lenis.scrollTo(el);
-  else {
+  if (lenis) {
+    // Lenis would measure against its own scroll position, which lags right after the browser re-anchors
+    // the page (a frame above the view unfolding), so measure against the live one and hand it a number.
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY - margin);
+  } else {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
