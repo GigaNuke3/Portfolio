@@ -93,9 +93,21 @@ body {
   }
 }
 
+/* The sprite hops in two frames, like the 8-bit thing it is. */
+@keyframes sprite-bob {
+  to {
+    transform: translateY(-12%);
+  }
+}
+
+.sprite-bob {
+  animation: sprite-bob 0.9s steps(1, end) infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-plaque-in,
-  .animate-marquee {
+  .animate-marquee,
+  .sprite-bob {
     animation: none;
   }
 }
