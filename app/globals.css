@@ -108,6 +108,17 @@ body {
   }
 }
 
+/* Paper grain: one static noise tile over the whole exhibition, felt more than seen. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 97;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
+}
+
 /* The admission ticket (components/Admission.tsx). Failsafe: with no JS it fades out at 3.2 s;
    JS cancels it (data-live) once it holds the door. */
 .admission {

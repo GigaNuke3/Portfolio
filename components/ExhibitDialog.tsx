@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import type { Exhibit } from "@/data/exhibits";
 
 export default function ExhibitDialog({ exhibit, onClose }: { exhibit: Exhibit | null; onClose: () => void }) {
@@ -23,6 +24,14 @@ export default function ExhibitDialog({ exhibit, onClose }: { exhibit: Exhibit |
     >
       {exhibit && (
         <article className="p-8">
+          {/* the plaque below names and explains it */}
+          <Image
+            src={exhibit.image}
+            alt=""
+            sizes="(min-width: 640px) 28rem, 90vw"
+            placeholder="blur"
+            className="brutal-shadow-sm mx-auto mb-6 h-auto max-h-[40vh] w-auto max-w-full border-2 border-ink"
+          />
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60">
             Exhibit No. {exhibit.no}
           </p>

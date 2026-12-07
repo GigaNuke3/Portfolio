@@ -8,9 +8,16 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const title = "Edil Con L. Gorospe — The Eco Collection";
+const description =
+  "AI Engineer & Web Developer, now an AI Evaluation Task Author at Cobalt. A portfolio exhibited as a walkable museum.";
+
+// The share image comes from app/opengraph-image.tsx; on Vercel, metadataBase defaults to the production URL.
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio — projects, experience, and contact.",
+  title,
+  description,
+  openGraph: { title, description, siteName: "The Eco Collection", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

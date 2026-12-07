@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { drawThresholds, revealOnScroll } from "@/lib/scrollReveal";
+import { drawThresholds, revealOnScroll, typesetHeadings } from "@/lib/scrollReveal";
 
 export default function RevealScope({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,6 +15,7 @@ export default function RevealScope({ children }: { children: React.ReactNode })
         if (!ref.current) return;
         revealOnScroll(".reveal", ref.current);
         drawThresholds(ref.current);
+        typesetHeadings(ref.current);
       });
       return () => mm.revert();
     },
