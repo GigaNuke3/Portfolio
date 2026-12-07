@@ -81,6 +81,10 @@ export default function About() {
                 development.
               </p>
               <p>
+                Right now I&apos;m also an AI Evaluation Task Author at Cobalt, writing the tasks and
+                grading rubrics used to test frontier AI models.
+              </p>
+              <p>
                 I can build AI assistants that answer questions from your own documents, automate
                 weekly or monthly client reports, set up AI workflows for research and content
                 drafting, and handle everyday VA tasks like inbox management, scheduling, and data

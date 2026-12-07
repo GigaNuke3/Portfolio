@@ -334,6 +334,9 @@ export default function Hero() {
               <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-ink sm:text-xs">
                 Web Developer · AI Engineer
               </p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/70 sm:text-xs">
+                Now · AI Evaluation Task Author at Cobalt
+              </p>
             </div>
           </div>
 

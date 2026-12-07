@@ -16,6 +16,7 @@ export type SkillCategory = {
 const CALLAMA: Link = { label: "Callama", href: "#artifact-callama" };
 const AXIE: Link = { label: "Axie Flash", href: "#artifact-axie-flash" };
 const ELIB: Link = { label: "E-LIB", href: "#artifact-e-lib" };
+const COBALT: Link = { label: "Cobalt", href: "#acquisition-cobalt" };
 
 export const skillCategories: SkillCategory[] = [
   {
@@ -54,6 +55,17 @@ export const skillCategories: SkillCategory[] = [
       { name: "Google Gemini API", what: "Google's hosted LLM API" },
       { name: "Document Chunking & PDF Processing", what: "Splitting documents into retrievable passages", how: "Prepares documents for RAG retrieval" },
       { name: "Embedding Model Selection (MTEB)", what: "Choosing embedding models with the MTEB benchmark" },
+    ],
+  },
+  {
+    code: "EVAL",
+    category: "AI Evaluation",
+    // DRAFT — Eco to confirm these match the Cobalt role.
+    items: [
+      { name: "Evaluation Task Authoring", what: "Writing original problems that probe what a model can really do", usedIn: [COBALT] },
+      { name: "Rubric Design", what: "Grading criteria strict enough that every grader reaches the same score", usedIn: [COBALT] },
+      { name: "Reference Answers", what: "Worked solutions that define what a correct response must contain" },
+      { name: "Model Output Review", what: "Reading model responses closely for errors and unsupported claims" },
     ],
   },
   {

@@ -1,5 +1,9 @@
 export type Experience = {
   type: "experience" | "education";
+  /** anchor for the record, e.g. the console's `open cobalt` */
+  id?: string;
+  /** current roles hang as a framed "New Acquisition" instead of a ledger line */
+  current?: boolean;
   mark: string;
   accession: string;
   role: string;
@@ -10,20 +14,23 @@ export type Experience = {
   bullets?: string[];
 };
 
+// Newest first.
 export const experience: Experience[] = [
   {
     type: "experience",
-    mark: "2025",
-    accession: "ACC. 2025-01",
-    role: "Salesforce Virtual Intern",
-    org: "SmartBridge · Remote",
-    period: "September 2025 – December 2025",
-    tech: "CRM · Apex · LWC · Declarative Automation",
+    id: "acquisition-cobalt",
+    current: true,
+    mark: "2026",
+    accession: "ACC. 2026-02",
+    role: "AI Evaluation Task Author",
+    org: "Cobalt · The Frontier AI Data Lab · Remote",
+    period: "2026 – Present",
+    tech: "Evaluation Design · Rubrics · Frontier Models",
+    // DRAFT — Eco to confirm the wording matches the role.
     bullets: [
-      "Completed an 8-week Salesforce virtual internship covering CRM fundamentals, platform development, and system configuration.",
-      "Built hands-on experience with data & security modeling, declarative automation, Apex, Lightning Web Components (LWC), and Visualforce.",
-      "Built and configured Salesforce components, applying automation, security, and CRM best practices throughout.",
-      "Wrapped up with a capstone project combining Salesforce automation, security, and CRM solutions to solve a real-world business scenario.",
+      "Author original evaluation tasks designed to test the reasoning of frontier AI models.",
+      "Write precise grading rubrics and reference answers so model responses are scored consistently.",
+      "Check each task against current models so it is challenging, unambiguous and fair.",
     ],
   },
   {
@@ -39,6 +46,21 @@ export const experience: Experience[] = [
       "Reviewed and processed accreditation and assessment paperwork in line with office procedures and accuracy requirements.",
       "Organized and tracked inventory, from toolkit distribution and labeling to general asset management.",
       "Troubleshot and fixed printer, scanner, and basic network issues to keep the office running without interruption.",
+    ],
+  },
+  {
+    type: "experience",
+    mark: "2025",
+    accession: "ACC. 2025-01",
+    role: "Salesforce Virtual Intern",
+    org: "SmartBridge · Remote",
+    period: "September 2025 – December 2025",
+    tech: "CRM · Apex · LWC · Declarative Automation",
+    bullets: [
+      "Completed an 8-week Salesforce virtual internship covering CRM fundamentals, platform development, and system configuration.",
+      "Built hands-on experience with data & security modeling, declarative automation, Apex, Lightning Web Components (LWC), and Visualforce.",
+      "Built and configured Salesforce components, applying automation, security, and CRM best practices throughout.",
+      "Wrapped up with a capstone project combining Salesforce automation, security, and CRM solutions to solve a real-world business scenario.",
     ],
   },
   {

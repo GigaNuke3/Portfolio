@@ -8,6 +8,10 @@ const skillGroups = [
     items: ["LangChain", "Transformers", "Embeddings", "Ollama"],
   },
   {
+    category: "AI Evaluation",
+    items: ["AI Evaluation", "Rubric Design"],
+  },
+  {
     category: "Languages & Frameworks",
     items: ["JavaScript", "Python", "PHP", "Electron"],
   },

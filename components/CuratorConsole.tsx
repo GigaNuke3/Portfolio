@@ -15,6 +15,7 @@ const destinations: Record<string, string> = {
   about: "#about",
   works: "#projects",
   archive: "#experience",
+  cobalt: "#acquisition-cobalt",
   collection: "#skills",
   skills: "#skills",
   commissions: "#services",
@@ -26,7 +27,8 @@ const HELP = [
   "help                 this list",
   "whoami               the artist",
   "ls artifacts         the works on display",
-  "open <name>          walk to an artifact or room (e.g. open callama)",
+  "open <name>          walk to an artifact or room (e.g. open callama, open cobalt)",
+  "exam                 grade a model's answer, the way the artist does at Cobalt",
   "resume               the artist's résumé",
   "contact              how to reach the curator",
   "ir                   toggle infrared reflectography",
@@ -52,7 +54,11 @@ function run(input: string): string[] {
     case "help":
       return HELP;
     case "whoami":
-      return ["Edil Con L. Gorospe — “Eco”.", "Web Developer · AI Engineer · Pinamalayan, Philippines."];
+      return [
+        "Edil Con L. Gorospe — “Eco”.",
+        "Web Developer · AI Engineer · Pinamalayan, Philippines.",
+        "Now: AI Evaluation Task Author at Cobalt — try 'exam'.",
+      ];
     case "ls":
       return ["01  axie-flash   Mobile Application · AI       2026", "02  callama      Offline AI Desktop Assistant  2026", "03  e-lib        Library Management System     2026"];
     case "open": {
@@ -60,6 +66,10 @@ function run(input: string): string[] {
       if (!hash) return [`open: no such artifact or room: ${arg || "(none)"} — try 'ls artifacts'`];
       return goTo(hash) ? [`walking to ${arg}…`] : [`open: ${arg} is not on display right now`];
     }
+    case "exam":
+      if (!goTo("#examination")) return ["exam: the examination room is closed"];
+      window.dispatchEvent(new Event("museum:examine"));
+      return ["walking to the examination… Model A is sitting the test."];
     case "resume":
       window.open("/resume.pdf", "_blank", "noopener");
       return ["opening résumé.pdf…"];
