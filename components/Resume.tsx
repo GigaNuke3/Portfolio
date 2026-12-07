@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { experience, type Experience } from "@/data/experience";
 import RoomLabel from "@/components/RoomLabel";
 import Examine from "@/components/Examine";
-import CobaltMark from "@/components/CobaltMark";
 import Examination from "@/components/Examination";
+import MinimizeToggle from "@/components/MinimizeToggle";
 
 function Catalogue({ item }: { item: Experience }) {
   return (
@@ -37,39 +38,93 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-// A current role hangs framed on the wall, tagged as the collection's newest piece, with its examination.
-function Acquisition({ item }: { item: Experience }) {
+// A museum hang tag that grows with its label (12px mono letters plus 0.3em tracking ≈ 10.8 units each).
+// On the narrowest phones a long tag shrinks to leave the minimize toggle its corner.
+function HangTag({ label }: { label: string }) {
+  const w = Math.round(48 + label.length * 10.8);
   return (
-    <article id={item.id} className="reveal brutal-shadow relative mb-14 mt-8 scroll-mt-32 border-4 border-ink p-6 pt-10 sm:p-10">
-      <svg
-        viewBox="0 0 210 36"
-        role="img"
-        aria-label="New acquisition"
-        className="absolute -top-[18px] left-5 w-48 -rotate-2 sm:left-8 sm:w-56"
-      >
-        <path d="M18 1H209V35H18L1 18Z" fill="var(--ink)" />
-        <circle cx="19" cy="18" r="4" fill="var(--plaster)" />
-        <text x="118" y="23" textAnchor="middle" fill="var(--plaster)" className="font-mono text-[12px] uppercase tracking-[0.3em]">
-          New Acquisition
-        </text>
-      </svg>
+    <svg
+      viewBox={`0 0 ${w} 36`}
+      role="img"
+      aria-label={label}
+      style={{ "--tag": w } as React.CSSProperties}
+      className="absolute -top-[18px] left-5 w-[min(calc(var(--tag)*0.914px),calc(100%_-_5rem))] -rotate-2 sm:left-8 sm:w-[calc(var(--tag)*1.067px)]"
+    >
+      <path d={`M18 1H${w - 1}V35H18L1 18Z`} fill="var(--ink)" />
+      <circle cx="19" cy="18" r="4" fill="var(--plaster)" />
+      <text x={(w + 26) / 2} y="23" textAnchor="middle" fill="var(--plaster)" className="font-mono text-[12px] uppercase tracking-[0.3em]">
+        {label}
+      </text>
+    </svg>
+  );
+}
 
-      <div className="grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
-        <div className="flex items-center gap-5 md:block">
-          <CobaltMark className="w-20 sm:w-24" />
-          <p className="font-display text-5xl leading-none tracking-tight sm:text-6xl md:mt-6">{item.mark}</p>
-        </div>
-        <div className="relative">
-          <Catalogue item={item} />
-          {item.bullets && (
-            <div className="mt-6">
-              <Bullets items={item.bullets} />
-            </div>
-          )}
+// Folds away while its frame is minimized: grid rows 1fr → 0fr animate to and from the content's height.
+function Fold({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-500 ease-out group-data-[minimized]/frame:invisible group-data-[minimized]/frame:grid-rows-[0fr] motion-reduce:transition-none">
+      <div className="min-h-0 overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
+// The certificate a role left behind, hung with its record as provenance; it opens full size.
+function Provenance({ certificate }: { certificate: NonNullable<Experience["certificate"]> }) {
+  return (
+    <figure data-sketch="<Provenance />" className="relative mt-10 border-t-2 border-ink pt-8">
+      <h4 className="font-display text-2xl uppercase tracking-tight">Provenance</h4>
+      <a href={certificate.image.src} target="_blank" data-cursor="View" className="mt-6 block max-w-xl">
+        <Image
+          src={certificate.image}
+          alt={certificate.alt}
+          sizes="(min-width: 640px) 36rem, 90vw"
+          placeholder="blur"
+          className="h-auto w-full border-2 border-ink"
+        />
+      </a>
+      <figcaption className="mt-3 max-w-xl text-sm">{certificate.caption}</figcaption>
+    </figure>
+  );
+}
+
+// Work records hang framed under their maker's mark: the current role as the newest acquisition,
+// past roles from the permanent collection. Minimized, a frame keeps only its one-line caption.
+function Acquisition({ item }: { item: Experience }) {
+  const specimen =
+    item.id === "acquisition-cobalt" ? <Examination /> : item.certificate && <Provenance certificate={item.certificate} />;
+
+  return (
+    <article id={item.id} className="group/frame reveal brutal-shadow relative mb-14 mt-8 scroll-mt-32 border-4 border-ink p-6 pt-10 sm:p-10">
+      <HangTag label={item.current ? "New Acquisition" : "Permanent Collection"} />
+      <MinimizeToggle name={item.logo?.name ?? item.role} />
+
+      <div className="hidden items-center gap-4 group-data-[minimized]/frame:flex">
+        {item.logo && <Image src={item.logo.image} alt="" className="h-10 w-auto sm:h-12" />}
+        <div className="min-w-0">
+          <p className="font-display text-lg uppercase leading-tight">{item.role}</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">
+            {item.org.split(" · ")[0]} · {item.period}
+          </p>
         </div>
       </div>
 
-      <Examination />
+      <Fold>
+        <div className="grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+          <div className="flex items-center gap-5 md:block">
+            {item.logo && <Image src={item.logo.image} alt={item.logo.name} className="h-20 w-auto sm:h-24" />}
+            <p className="font-display text-5xl leading-none tracking-tight sm:text-6xl md:mt-6">{item.mark}</p>
+          </div>
+          <div className="relative">
+            <Catalogue item={item} />
+            {item.bullets && (
+              <div className="mt-6">
+                <Bullets items={item.bullets} />
+              </div>
+            )}
+          </div>
+        </div>
+        {specimen}
+      </Fold>
     </article>
   );
 }
@@ -102,8 +157,6 @@ function Ledger({ items }: { items: Experience[] }) {
 
 export default function Resume() {
   const work = experience.filter((item) => item.type === "experience");
-  const current = work.filter((item) => item.current);
-  const past = work.filter((item) => !item.current);
   const education = experience.filter((item) => item.type === "education");
 
   return (
@@ -133,10 +186,9 @@ export default function Resume() {
         <h3 className="reveal mt-14 mb-4 font-mono text-xs uppercase tracking-[0.3em] text-ink/60">
           Records of Practice
         </h3>
-        {current.map((item) => (
+        {work.map((item) => (
           <Acquisition key={item.accession} item={item} />
         ))}
-        <Ledger items={past} />
 
         <h3 className="reveal mt-16 mb-4 font-mono text-xs uppercase tracking-[0.3em] text-ink/60">
           Records of Study

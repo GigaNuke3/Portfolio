@@ -1,9 +1,19 @@
+import type { StaticImageData } from "next/image";
+import cobalt from "@/assets/records/cobalt.svg";
+import tesda from "@/assets/records/tesda.svg";
+import salesforce from "@/assets/records/salesforce.svg";
+import salesforceCertificate from "@/assets/records/salesforce-certificate.jpg";
+
 export type Experience = {
   type: "experience" | "education";
   /** anchor for the record, e.g. the console's `open cobalt` */
   id?: string;
-  /** current roles hang as a framed "New Acquisition" instead of a ledger line */
+  /** the current role's frame is tagged "New Acquisition"; past roles hang as "Permanent Collection" */
   current?: boolean;
+  /** the maker's mark a framed work record hangs under */
+  logo?: { image: StaticImageData; name: string };
+  /** shown with the record as its provenance */
+  certificate?: { image: StaticImageData; alt: string; caption: string };
   mark: string;
   accession: string;
   role: string;
@@ -20,6 +30,7 @@ export const experience: Experience[] = [
     type: "experience",
     id: "acquisition-cobalt",
     current: true,
+    logo: { image: cobalt, name: "Cobalt" },
     mark: "2026",
     accession: "ACC. 2026-02",
     role: "AI Evaluation Task Author",
@@ -35,6 +46,8 @@ export const experience: Experience[] = [
   },
   {
     type: "experience",
+    id: "acquisition-tesda",
+    logo: { image: tesda, name: "TESDA" },
     mark: "2026",
     accession: "ACC. 2026-01",
     role: "IT Support Intern",
@@ -50,6 +63,13 @@ export const experience: Experience[] = [
   },
   {
     type: "experience",
+    id: "acquisition-salesforce",
+    logo: { image: salesforce, name: "Salesforce" },
+    certificate: {
+      image: salesforceCertificate,
+      alt: "Certificate of Completion from SmartBridge for the Salesforce Supported Virtual Internship Program 2025 – Philippines, awarded to Gorospe Edil Con Lolong and issued 9 January 2026.",
+      caption: "Certificate of Completion — Salesforce Supported Virtual Internship Program 2025, Philippines. Issued 9 January 2026 by SmartBridge.",
+    },
     mark: "2025",
     accession: "ACC. 2025-01",
     role: "Salesforce Virtual Intern",

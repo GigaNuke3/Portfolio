@@ -16,6 +16,8 @@ const destinations: Record<string, string> = {
   works: "#projects",
   archive: "#experience",
   cobalt: "#acquisition-cobalt",
+  tesda: "#acquisition-tesda",
+  salesforce: "#acquisition-salesforce",
   collection: "#skills",
   skills: "#skills",
   commissions: "#services",
@@ -42,6 +44,8 @@ function goTo(hash: string) {
   if (!el) return false;
   const record = el.querySelector("details");
   if (record) record.open = true;
+  // a minimized frame unfolds before the walk
+  el.closest("[data-minimized]")?.querySelector<HTMLButtonElement>("[data-minimize]")?.click();
   return scrollToTarget(el);
 }
 
