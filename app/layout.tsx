@@ -24,7 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             // Light by default on every visit; a dark choice lasts only for this tab's visit.
-            __html: `(function(){try{if(sessionStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();`,
+            // A visitor already admitted in this tab skips the ticket with no flash.
+            __html: `(function(){try{var d=document.documentElement;if(sessionStorage.getItem("theme")==="dark")d.dataset.theme="dark";if(sessionStorage.getItem("admitted"))d.dataset.admitted="";}catch(e){}})();`,
           }}
         />
       </head>

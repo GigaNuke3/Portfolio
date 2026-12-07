@@ -108,6 +108,33 @@ body {
   }
 }
 
+/* The admission ticket (components/Admission.tsx). Failsafe: with no JS it fades out at 3.2 s;
+   JS cancels it (data-live) once it holds the door. */
+.admission {
+  animation: admission-failsafe 0.4s 3.2s forwards;
+}
+
+.admission[data-live] {
+  animation: none;
+}
+
+:root[data-admitted] .admission {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admission {
+    display: none;
+  }
+}
+
+@keyframes admission-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Easter egg — infrared reflectography: conservators image paintings in IR to see the
    artist's hidden underdrawing. Here the page shows its own underdrawing: the components. */
 :root[data-ir] {

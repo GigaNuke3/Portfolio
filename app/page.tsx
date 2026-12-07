@@ -1,3 +1,4 @@
+import Admission from "@/components/Admission";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -16,6 +17,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 export default function Home() {
   return (
     <main className="flex-1">
+      <Admission />
       <Header />
       <Hero />
       <RevealScope>
