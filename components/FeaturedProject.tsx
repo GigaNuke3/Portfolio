@@ -27,11 +27,14 @@ export default function FeaturedProject() {
       <div className="mt-8 grid items-start gap-10 border-2 border-ink p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 md:p-10">
         <div className="mx-auto w-full max-w-[280px] md:max-w-[320px]">
           <Tilt className="brutal-shadow-sm relative aspect-[9/16] w-full border-2 border-ink">
+            {/* keyed so each screenshot blurs up from its own placeholder instead of swapping in late */}
             <Image
+              key={index}
               src={images[index]}
               alt={`${featuredProject.title} screenshot ${index + 1}`}
               fill
               sizes="(min-width: 768px) 320px, 280px"
+              placeholder="blur"
               className="object-cover"
             />
           </Tilt>

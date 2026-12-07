@@ -1,5 +1,6 @@
 import Image from "next/image";
 import RoomLabel from "@/components/RoomLabel";
+import portrait from "@/assets/portrait.jpg";
 
 const plaques = [
   {
@@ -50,10 +51,9 @@ export default function About() {
         <div className="mt-12 grid items-start gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
           <figure className="reveal mx-auto w-full max-w-sm md:max-w-none">
             <Image
-              src="/images/profile-ai-engineer.jpg"
+              src={portrait}
               alt="Portrait of Eco"
-              width={640}
-              height={640}
+              placeholder="blur"
               sizes="(min-width: 768px) 40vw, 90vw"
               className="brutal-shadow aspect-square w-full border-4 border-ink object-cover"
             />

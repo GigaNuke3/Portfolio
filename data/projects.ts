@@ -1,3 +1,12 @@
+import type { StaticImageData } from "next/image";
+import axie01 from "@/assets/projects/axie-flash/01-home.jpg";
+import axie02 from "@/assets/projects/axie-flash/02-create.jpg";
+import axie03 from "@/assets/projects/axie-flash/03-library.jpg";
+import axie04 from "@/assets/projects/axie-flash/04-profile.jpg";
+import axie05 from "@/assets/projects/axie-flash/05-gameplay.jpg";
+import callama from "@/assets/projects/callama.jpg";
+import lmis from "@/assets/projects/lmis.jpg";
+
 export type Project = {
   slug: string;
   year: string;
@@ -6,7 +15,7 @@ export type Project = {
   kind: string;
   description: string;
   stack: string[];
-  image: string;
+  image: StaticImageData;
   link: string;
 };
 
@@ -20,7 +29,7 @@ export type FeaturedProject = {
   description: string;
   highlights: string[];
   techStack: string[];
-  images: string[];
+  images: StaticImageData[];
   link: string;
 };
 
@@ -42,13 +51,7 @@ export const featuredProject: FeaturedProject = {
     "Local question bank",
   ],
   techStack: ["Kotlin", "Jetpack Compose", "Material 3", "Laravel", "MySQL", "DeepSeek API"],
-  images: [
-    "/images/projects/axie-flash/01-home.jpg",
-    "/images/projects/axie-flash/02-create.jpg",
-    "/images/projects/axie-flash/03-library.jpg",
-    "/images/projects/axie-flash/04-profile.jpg",
-    "/images/projects/axie-flash/05-gameplay.jpg",
-  ],
+  images: [axie01, axie02, axie03, axie04, axie05],
   link: "#",
 };
 
@@ -61,7 +64,7 @@ export const projects: Project[] = [
     kind: "Offline AI Desktop Application",
     description: "Offline/local AI desktop application built around Ollama.",
     stack: ["Electron", "Ollama", "SQLite", "Local LLMs"],
-    image: "/images/projects/callama.jpg",
+    image: callama,
     link: "#",
   },
   {
@@ -72,7 +75,7 @@ export const projects: Project[] = [
     kind: "Library Management Information System",
     description: "A library management system with appointment functionality.",
     stack: ["PHP", "MySQL"],
-    image: "/images/projects/lmis.jpg",
+    image: lmis,
     link: "https://e-librari.online",
   },
 ];

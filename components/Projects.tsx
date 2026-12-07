@@ -42,7 +42,7 @@ export default function Projects() {
                     flipped ? "aspect-[16/10]" : "aspect-[4/3]"
                   }`}
                 >
-                  <Image src={project.image} alt={project.title} fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
+                  <Image src={project.image} alt={project.title} fill sizes="(min-width: 768px) 45vw, 90vw" placeholder="blur" className="object-cover" />
                 </Tilt>
 
                 <div className="border-t-4 border-ink pt-4">

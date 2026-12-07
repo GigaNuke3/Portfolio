@@ -1,5 +1,12 @@
+import type { StaticImageData } from "next/image";
+import deepseek from "@/assets/paintings/deepseek.webp";
+import chatgpt from "@/assets/paintings/chatgpt.webp";
+import grok from "@/assets/paintings/grok.webp";
+import gemini from "@/assets/paintings/gemini.webp";
+
 export type Exhibit = {
   no: string;
+  image: StaticImageData;
   title: string;
   after: string;
   meaning: string;
@@ -12,6 +19,7 @@ export type Exhibit = {
 // The four gallery paintings are the index of the work — each reinterpretation maps to something real.
 export const exhibits = {
   deepseek: {
+    image: deepseek,
     no: "02",
     title: "The Whale in the Studio",
     after: "after the Renaissance studio portrait",
@@ -23,6 +31,7 @@ export const exhibits = {
     targetLabel: "Go to Artifact 01 — Axie Flash",
   },
   chatgpt: {
+    image: chatgpt,
     no: "03",
     title: "The Great Wave",
     after: "after Hokusai",
@@ -34,6 +43,7 @@ export const exhibits = {
     targetLabel: "Commission a document assistant",
   },
   grok: {
+    image: grok,
     no: "04",
     title: "The Persistence of Memory",
     after: "after Salvador Dalí",
@@ -45,6 +55,7 @@ export const exhibits = {
     targetLabel: "Go to Artifact 02 — Callama",
   },
   gemini: {
+    image: gemini,
     no: "05",
     title: "The Starry Night",
     after: "after Vincent van Gogh",

@@ -1,11 +1,21 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { exhibits, type Exhibit, type ExhibitId } from "@/data/exhibits";
 import ExhibitDialog from "@/components/ExhibitDialog";
+import cloudBackdrop from "@/assets/hero/cloud-backdrop.webp";
+import cloudVeil from "@/assets/hero/cloud-veil.webp";
+import dove from "@/assets/hero/dove.webp";
+import flock from "@/assets/hero/flock.webp";
+import fresco from "@/assets/hero/fresco.webp";
+
+// Same strings on both copies of a bird so they share one download.
+const DOVE_SIZES = "(min-width: 1235px) 720px, 60vw";
+const FLOCK_SIZES = "(min-width: 1000px) 440px, 44vw";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +53,7 @@ function Painting({
       className={`group pointer-events-auto absolute block text-left hover:z-30 focus-visible:z-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${position}`}
     >
       <span data-depth={depth} className="block">
-        <img src={`/${id}.png`} alt="" className={`brutal-shadow-sm block w-full ${rotate}`} />
+        <Image src={exhibit.image} alt="" sizes="300px" className={`brutal-shadow-sm block h-auto w-full ${rotate}`} />
         <span
           className={`pointer-events-none absolute left-0 w-full border border-ink bg-plaster px-3 py-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
             labelAbove ? "bottom-full mb-3" : "top-full mt-3"
@@ -202,64 +212,80 @@ export default function Hero() {
       ref={pinRef}
       className="relative h-screen w-full overflow-hidden bg-plaster"
     >
-      <img
+      {/* The opening frame: blur-up placeholder paints instantly, the ticket waits on data-critical */}
+      <Image
         ref={cloud1Ref}
-        src="/cloud_1_backdrop.png"
+        src={cloudBackdrop}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        fill
+        sizes="100vw"
+        loading="eager"
+        fetchPriority="high"
+        placeholder="blur"
+        data-critical
+        className="object-cover"
       />
 
       {/* ponytail: right side, small — distant flock sitting within Cloud 1 */}
       <div className="pointer-events-none absolute inset-0 flex items-start justify-end pr-[6vw] pt-[14vh]">
-        <img
+        <Image
           ref={birdGroup1Ref}
-          src="/bird_group_1_for_cloud_1.png"
+          src={flock}
           alt=""
-          className="pre-anim w-[26vw] max-w-[260px] object-contain"
+          sizes={FLOCK_SIZES}
+          loading="eager"
+          className="pre-anim h-auto w-[26vw] max-w-[260px]"
         />
       </div>
 
       {/* left side, much closer to camera than Bird Group 1 — big, strong foreground presence */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-start pl-[4vw]">
-        <img ref={bird2aRef} src="/bird_2.png" alt="" className="pre-anim w-[34vw] max-w-[420px] object-contain" />
+        <Image ref={bird2aRef} src={dove} alt="" sizes={DOVE_SIZES} loading="eager" className="pre-anim h-auto w-[34vw] max-w-[420px]" />
       </div>
 
-      <img
+      <Image
         ref={cloud2Ref}
-        src="/cloud_2.png"
+        src={cloudVeil}
         alt=""
-        className="pre-anim absolute inset-0 h-full w-full object-cover"
+        fill
+        sizes="100vw"
+        loading="eager"
+        className="pre-anim object-cover"
       />
 
       {/* left side, close — different depth/position from Bird 1 and Bird Group 2 */}
       <div className="pointer-events-none absolute inset-0 flex items-start justify-start pl-[12vw] pt-[16vh]">
-        <img ref={bird2bRef} src="/bird_2.png" alt="" className="pre-anim w-[28vw] max-w-[340px] object-contain" />
+        <Image ref={bird2bRef} src={dove} alt="" sizes={DOVE_SIZES} loading="eager" className="pre-anim h-auto w-[28vw] max-w-[340px]" />
       </div>
 
       {/* left side, very small — much farther than Bird Group 1, deep inside Cloud 2 */}
       <div className="pointer-events-none absolute inset-0 flex items-end justify-start pb-[16vh] pl-[5vw]">
-        <img
+        <Image
           ref={birdGroup2Ref}
-          src="/bird_group_2_for_cloud_2.png"
+          src={flock}
           alt=""
-          className="pre-anim w-[14vw] max-w-[140px] object-contain"
+          sizes={FLOCK_SIZES}
+          loading="eager"
+          className="pre-anim h-auto w-[14vw] max-w-[140px]"
         />
       </div>
 
+      {/* Soft edges come from the gradient falloff itself — a CSS blur() here re-rasterized the
+          whole viewport on every scrubbed frame. */}
       <div
         ref={mistARef}
         className="pre-anim pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 60% 40% at 30% 60%, rgba(255,255,255,0.55), transparent 70%)", filter: "blur(40px)" }}
+        style={{ background: "radial-gradient(ellipse 60% 40% at 30% 60%, rgba(255,255,255,0.55), transparent 78%)" }}
       />
       <div
         ref={mistBRef}
         className="pre-anim pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 50% 35% at 70% 40%, rgba(255,255,255,0.45), transparent 70%)", filter: "blur(50px)" }}
+        style={{ background: "radial-gradient(ellipse 50% 35% at 70% 40%, rgba(255,255,255,0.45), transparent 78%)" }}
       />
       <div
         ref={mistCRef}
         className="pre-anim pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 70% 30% at 50% 80%, rgba(255,255,255,0.4), transparent 70%)", filter: "blur(35px)" }}
+        style={{ background: "radial-gradient(ellipse 70% 30% at 50% 80%, rgba(255,255,255,0.4), transparent 78%)" }}
       />
 
       {/* ponytail: bounded gallery wall — left paintings | fresco + placard | right paintings.
@@ -285,12 +311,16 @@ export default function Hero() {
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col items-center">
-            <div data-depth="3" className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden p-3">
-              <img
+            {/* A size container lets the fresco "contain" itself (3:2) with its own box, so the
+                shadow and the zoom origin stay on the painting, not on letterboxing. */}
+            <div data-depth="3" className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden p-3 [container-type:size]">
+              <Image
                 ref={frescoImgRef}
-                src="/fresco.jpg"
+                src={fresco}
                 alt="Renaissance fresco parody of The Creation of Adam, with a pixel-art sprite reaching toward Adam's hand"
-                className="brutal-shadow max-h-full max-w-full will-change-transform"
+                sizes="(min-width: 1024px) 60vw, 94vw"
+                loading="eager"
+                className="brutal-shadow h-auto w-[min(100cqw,150cqh)] will-change-transform"
               />
             </div>
 
