@@ -23,7 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();`,
+            // Light by default on every visit; a dark choice lasts only for this tab's visit.
+            __html: `(function(){try{if(sessionStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();`,
           }}
         />
       </head>

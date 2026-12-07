@@ -6,21 +6,16 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    // reading the pre-hydration theme script's DOM state / OS preference — must run post-mount to stay SSR-safe
-    const current = document.documentElement.dataset.theme as "light" | "dark" | undefined;
-    if (current) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setTheme(current);
-    } else {
-      setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    }
+    // the pre-hydration script may have restored this visit's dark choice — read post-mount to stay SSR-safe
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (document.documentElement.dataset.theme === "dark") setTheme("dark");
   }, []);
 
   function toggle() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
+    sessionStorage.setItem("theme", next);
   }
 
   return (

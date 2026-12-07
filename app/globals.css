@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
+/* Light is the house style: the OS dark preference is deliberately not followed. */
 :root {
   --plaster: #ffffff;
   --ink: #000000;
   --border-w: 4px;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -13,16 +15,10 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --plaster: #000000;
-    --ink: #ffffff;
-  }
-}
-
 :root[data-theme="dark"] {
   --plaster: #000000;
   --ink: #ffffff;
+  color-scheme: dark;
 }
 
 :root[data-theme="light"] {

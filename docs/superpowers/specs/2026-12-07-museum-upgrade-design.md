@@ -45,6 +45,8 @@ Eco's portfolio is a walkable museum ("The Eco Collection"). Three asks:
      museum-glass glare on tilted images, painting shown inside the exhibit dialog.
    - Metadata + generated OG share card; console learns `cobalt` / `exam`.
 5. **Copy updates:** hero placard, About, skills drawer + marquee mention the Cobalt work.
+6. **Light mode by default** (Eco, mid-build): the OS dark preference is no longer followed; the
+   Dark Mode toggle still works and lasts for the visit (sessionStorage), so every new visit opens light.
 
 ## Non-goals / anti-goals
 
