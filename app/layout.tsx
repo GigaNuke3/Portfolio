@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { artist } from "@/data/artist";
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
@@ -8,7 +9,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const title = "Edil Con L. Gorospe — The Eco Collection";
+const title = `${artist.name} — The Eco Collection`;
 const description =
   "AI Engineer & Web Developer, now an AI Evaluation Task Author at Cobalt. A portfolio exhibited as a walkable museum.";
 

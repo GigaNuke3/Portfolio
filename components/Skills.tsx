@@ -1,40 +1,12 @@
-const skillGroups = [
-  {
-    category: "AI / Machine Learning",
-    items: ["AI / Machine Learning", "LLMs", "RAG"],
-  },
-  {
-    category: "AI / Machine Learning",
-    items: ["LangChain", "Transformers", "Embeddings", "Ollama"],
-  },
-  {
-    category: "AI Evaluation",
-    items: ["AI Evaluation", "Rubric Design"],
-  },
-  {
-    category: "Languages & Frameworks",
-    items: ["JavaScript", "Python", "PHP", "Electron"],
-  },
-  {
-    category: "Languages & Frameworks",
-    items: ["HTML", "CSS", "Laravel", "SQLite", "MySQL"],
-  },
-  {
-    category: "Tools & Systems",
-    items: ["MySQL", "Git / GitHub", "Linux"],
-  },
-  {
-    category: "Tools & Systems",
-    items: ["IPC", "Tailwind", "Daisy UI"],
-  },
-];
+import { skillCategories } from "@/data/skills";
 
-const skills = skillGroups.flatMap((group) => group.items);
+// The ticker runs the Collection's specimens, each named once, at 1.25 s per name whatever their number.
+const skills = [...new Set(skillCategories.flatMap((c) => c.items.map((s) => s.name)))];
 
 export default function Skills() {
   return (
     <div className="overflow-hidden border-b-4 border-ink bg-plaster">
-      <div className="flex w-max animate-marquee">
+      <div className="flex w-max animate-marquee" style={{ animationDuration: `${skills.length * 1.25}s` }}>
         {[...skills, ...skills].map((skill, i) => (
           <span
             key={`${skill}-${i}`}

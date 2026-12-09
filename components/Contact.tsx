@@ -3,6 +3,7 @@
 import { useState } from "react";
 import RoomLabel from "@/components/RoomLabel";
 import { roomAttrs } from "@/data/rooms";
+import { artist } from "@/data/artist";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -47,7 +48,7 @@ export default function Contact() {
       <ul className="reveal mt-10 flex flex-wrap justify-center gap-4 font-mono text-sm uppercase tracking-wide">
         <li>
           <a
-            href="https://github.com/GigaNuke3"
+            href={artist.github}
             target="_blank"
             rel="noopener noreferrer"
             className="border-2 border-ink px-4 py-2 hover:bg-ink hover:text-plaster"
@@ -57,7 +58,7 @@ export default function Contact() {
         </li>
         <li>
           <a
-            href="https://www.linkedin.com/in/edil-con-l-gorospe-383a8a303/"
+            href={artist.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="border-2 border-ink px-4 py-2 hover:bg-ink hover:text-plaster"
@@ -67,7 +68,7 @@ export default function Contact() {
         </li>
         <li>
           <a
-            href="mailto:gorospeedilcon@gmail.com"
+            href={`mailto:${artist.email}`}
             className="border-2 border-ink px-4 py-2 hover:bg-ink hover:text-plaster"
           >
             Email

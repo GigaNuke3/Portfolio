@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toggleIR } from "@/lib/ir";
 import { scrollToTarget } from "@/lib/scroll";
+import { artist } from "@/data/artist";
 
 const destinations: Record<string, string> = {
   "axie-flash": "#artifact-axie-flash",
@@ -59,8 +60,8 @@ function run(input: string): string[] {
       return HELP;
     case "whoami":
       return [
-        "Edil Con L. Gorospe — “Eco”.",
-        "Web Developer · AI Engineer · Pinamalayan, Philippines.",
+        `${artist.name} — “${artist.nickname}”.`,
+        `${artist.title} · ${artist.location}.`,
         "Now: AI Evaluation Task Author at Cobalt — try 'exam'.",
       ];
     case "ls":
@@ -78,7 +79,7 @@ function run(input: string): string[] {
       window.open("/resume.pdf", "_blank", "noopener");
       return ["opening résumé.pdf…"];
     case "contact":
-      return ["gorospeedilcon@gmail.com", "or: open desk"];
+      return [artist.email, "or: open desk"];
     case "ir":
       toggleIR();
       return ["infrared reflectography toggled — the underdrawing is showing."];

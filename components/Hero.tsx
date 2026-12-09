@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { exhibits, type Exhibit, type ExhibitId } from "@/data/exhibits";
 import ExhibitDialog from "@/components/ExhibitDialog";
 import { roomAttrs } from "@/data/rooms";
+import { artist } from "@/data/artist";
 import cloudBackdrop from "@/assets/hero/cloud-backdrop.webp";
 import cloudVeil from "@/assets/hero/cloud-veil.webp";
 import dove from "@/assets/hero/dove.webp";
@@ -328,10 +329,10 @@ export default function Hero() {
               className="mt-4 shrink-0 border border-ink bg-plaster px-8 py-3 text-center outline outline-1 outline-offset-[3px] outline-ink"
             >
               <h1 className="font-display text-lg uppercase tracking-[0.18em] text-ink sm:text-2xl">
-                Edil Con L. Gorospe
+                {artist.name}
               </h1>
               <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-ink sm:text-xs">
-                Web Developer · AI Engineer
+                {artist.title}
               </p>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/70 sm:text-xs">
                 Now · AI Evaluation Task Author at Cobalt
