@@ -1,6 +1,7 @@
 import Image from "next/image";
 import RoomLabel from "@/components/RoomLabel";
 import { roomAttrs } from "@/data/rooms";
+import { projects } from "@/data/projects";
 import portrait from "@/assets/portrait.jpg";
 
 const plaques = [
@@ -13,21 +14,6 @@ const plaques = [
     no: "02",
     title: "Software Development",
     items: ["Python", "JavaScript", "PHP", "Laravel", "Electron", "MySQL", "Git · Linux"],
-  },
-];
-
-const works = [
-  {
-    no: "01",
-    title: "E-LIB",
-    kind: "Library Management System",
-    text: "A live library management system with automated fines, SMS and email notifications, and Excel reporting.",
-  },
-  {
-    no: "02",
-    title: "Callama",
-    kind: "Offline AI Desktop Assistant",
-    text: "A local AI assistant with subject-based memory that runs local models, so private data never leaves the machine.",
   },
 ];
 
@@ -119,15 +105,18 @@ export default function About() {
             <span className="h-px flex-1 bg-ink" />
           </h3>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
-            {works.map((work) => (
-              <article key={work.no} className="reveal border-t-4 border-ink pt-4">
-                <h4 className="font-display text-2xl uppercase">
-                  {work.no} — {work.title}
-                </h4>
-                <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-ink/60">
-                  {work.kind}
-                </p>
-                <p className="mt-3 max-w-[48ch] text-sm leading-relaxed">{work.text}</p>
+            {projects.map((work) => (
+              <article key={work.slug} className="reveal border-t-4 border-ink pt-4">
+                <h4 className="font-display text-2xl uppercase">{work.title}</h4>
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-ink/60">{work.kind}</p>
+                <p className="mt-3 max-w-[48ch] text-sm leading-relaxed">{work.description}</p>
+                <a
+                  href={`#artifact-${work.slug}`}
+                  data-cursor="Walk"
+                  className="mt-4 inline-block font-mono text-xs uppercase tracking-[0.2em] underline underline-offset-4 hover:no-underline"
+                >
+                  See it in Room III →
+                </a>
               </article>
             ))}
           </div>

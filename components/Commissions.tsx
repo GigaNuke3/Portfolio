@@ -1,5 +1,6 @@
 import RoomLabel from "@/components/RoomLabel";
 import { roomAttrs } from "@/data/rooms";
+import WallLabel from "@/components/WallLabel";
 
 const commissions = [
   {
@@ -55,16 +56,11 @@ export default function Commissions() {
           {commissions.map((c) => (
             <li
               key={c.no}
-              className="reveal grid gap-3 border-t-2 border-ink py-6 md:grid-cols-[5rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8"
+              className="reveal grid gap-4 border-t-2 border-ink py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline md:gap-8"
             >
-              <span className="font-mono text-xs tracking-[0.3em] text-ink/60">No. {c.no}</span>
-              <div>
-                <h3 className="font-display text-xl uppercase sm:text-2xl">{c.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed">{c.scope}</p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">
-                  Medium · {c.medium}
-                </p>
-              </div>
+              <WallLabel number={`No. ${c.no}`} title={c.title} medium={c.medium}>
+                {c.scope}
+              </WallLabel>
               <a
                 href="#contact"
                 data-cursor="Commission"

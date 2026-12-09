@@ -3,15 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import { featuredProject } from "@/data/projects";
-import Examine from "@/components/Examine";
 import Tilt from "@/components/Tilt";
-import Record from "@/components/Record";
+import WorkRecord from "@/components/WorkRecord";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function FeaturedProject() {
   const [index, setIndex] = useState(0);
-  const { images, techStack } = featuredProject;
+  const { images } = featuredProject;
 
   function go(direction: 1 | -1) {
     setIndex((i) => (i + direction + images.length) % images.length);
@@ -20,7 +19,7 @@ export default function FeaturedProject() {
   return (
     <div id={`artifact-${featuredProject.slug}`} className="reveal scroll-mt-32">
       <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.3em]">
-        <span>Artifact {featuredProject.index} / Featured Work</span>
+        <span>Featured work</span>
         <span className="h-px flex-1 bg-ink" />
       </p>
 
@@ -53,39 +52,7 @@ export default function FeaturedProject() {
         </div>
 
         <div>
-          <p className="border-b border-ink pb-3 font-mono text-xs uppercase tracking-[0.25em]">
-            {featuredProject.category}
-          </p>
-          <h3 className="mt-5 font-display text-4xl uppercase tracking-tight sm:text-5xl">{featuredProject.title}</h3>
-          <p className="mt-4 max-w-[44ch] text-base leading-relaxed">{featuredProject.description}</p>
-
-          <div className="mt-6">
-            <Record
-              rows={[
-                ["Year", featuredProject.year],
-                ["Medium", techStack.slice(0, 3).join(" · ")],
-                ["Technologies", techStack.slice(3).join(" · ")],
-                ["Status", featuredProject.status],
-                [
-                  "Links",
-                  <a key="l" href={featuredProject.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:no-underline">
-                    GitHub / Demo ↗
-                  </a>,
-                ],
-              ]}
-            />
-          </div>
-
-          <Examine>
-            <ul className="grid gap-x-8 gap-y-1 pb-2 text-sm sm:grid-cols-2">
-              {featuredProject.highlights.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span aria-hidden>•</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </Examine>
+          <WorkRecord work={featuredProject} size="lg" />
         </div>
       </div>
     </div>

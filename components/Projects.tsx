@@ -3,8 +3,7 @@ import { projects } from "@/data/projects";
 import FeaturedProject from "@/components/FeaturedProject";
 import RoomLabel from "@/components/RoomLabel";
 import { roomAttrs } from "@/data/rooms";
-import Record from "@/components/Record";
-import Examine from "@/components/Examine";
+import WorkRecord from "@/components/WorkRecord";
 import Tilt from "@/components/Tilt";
 
 export default function Projects() {
@@ -28,7 +27,6 @@ export default function Projects() {
         <div className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2">
           {projects.map((project, i) => {
             const flipped = i % 2 === 1;
-            const no = String(i + 2).padStart(2, "0");
             return (
               <article
                 key={project.slug}
@@ -44,34 +42,7 @@ export default function Projects() {
                 </Tilt>
 
                 <div className="border-t-4 border-ink pt-4">
-                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-ink/60">Artifact {no} / Supporting Work</p>
-                  <h3 className="mt-2 font-display text-3xl uppercase tracking-tight">{project.title}</h3>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-ink/60">{project.kind}</p>
-                  <p className="mt-3 max-w-[44ch] text-sm leading-relaxed">{project.description}</p>
-
-                  <Examine>
-                    <div className="pb-2">
-                      <Record
-                        rows={[
-                          ["Year", project.year],
-                          ["Technologies", project.stack.join(" · ")],
-                          ["Status", project.status],
-                          [
-                            "Links",
-                            <a
-                              key="l"
-                              href={project.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="underline underline-offset-4 hover:no-underline"
-                            >
-                              GitHub / Demo ↗
-                            </a>,
-                          ],
-                        ]}
-                      />
-                    </div>
-                  </Examine>
+                  <WorkRecord work={project} />
                 </div>
               </article>
             );

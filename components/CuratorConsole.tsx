@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { toggleIR } from "@/lib/ir";
 import { scrollToTarget } from "@/lib/scroll";
 import { artist } from "@/data/artist";
+import { works } from "@/data/projects";
+
+// Column widths for `ls`, from the longest slug and kind on display.
+const LS_SLUG = Math.max(...works.map((w) => w.slug.length)) + 3;
+const LS_KIND = Math.max(...works.map((w) => w.kind.length)) + 2;
 
 const destinations: Record<string, string> = {
   "axie-flash": "#artifact-axie-flash",
@@ -65,7 +70,7 @@ function run(input: string): string[] {
         "Now: AI Evaluation Task Author at Cobalt — try 'exam'.",
       ];
     case "ls":
-      return ["01  axie-flash   Mobile Application · AI       2026", "02  callama      Offline AI Desktop Assistant  2026", "03  e-lib        Library Management System     2026"];
+      return works.map((w, i) => `${String(i + 1).padStart(2, "0")}  ${w.slug.padEnd(LS_SLUG)}${w.kind.padEnd(LS_KIND)}${w.year}`);
     case "open": {
       const hash = destinations[arg];
       if (!hash) return [`open: no such artifact or room: ${arg || "(none)"} — try 'ls artifacts'`];
