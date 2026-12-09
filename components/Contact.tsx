@@ -58,12 +58,12 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl text-left">
         <RoomLabel id="contact" />
       </div>
-      <h2 className="reveal font-display text-4xl uppercase sm:text-6xl">
+      <h2 className="reveal font-display text-4xl uppercase tracking-tight sm:text-6xl">
         Leave a note at the desk.
       </h2>
-      <p className="reveal mt-4 text-base leading-relaxed">Contact me: leave a note, or take the catalogue.</p>
+      <p className="reveal mt-3 text-base leading-relaxed">Contact me: leave a note, or take the catalogue.</p>
 
-      <ul className="reveal mt-10 flex flex-wrap justify-center gap-4 font-mono text-sm uppercase tracking-wide">
+      <ul className="reveal mt-12 flex flex-wrap justify-center gap-4 font-mono text-sm uppercase tracking-wide">
         <li>
           <a
             href={artist.github}

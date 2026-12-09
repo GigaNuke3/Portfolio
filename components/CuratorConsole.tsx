@@ -38,7 +38,7 @@ const HELP = [
   "open <name>          walk to an artifact or room (e.g. open callama, open cobalt)",
   "exam                 grade a model's answer, the way the artist does at Cobalt",
   "tour                 the guided tour, at your own pace",
-  "catalogue (or resume)   the exhibition catalogue — the résumé",
+  "catalogue, resume    the exhibition catalogue — the résumé",
   "contact              how to reach the curator",
   "ir                   toggle infrared reflectography",
   "clear                wipe the console",

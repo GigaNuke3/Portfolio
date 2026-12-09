@@ -26,7 +26,7 @@ export default function About() {
     >
       <div className="mx-auto max-w-6xl">
         <RoomLabel id="about" />
-        <header className="reveal border-b-2 border-ink pb-4">
+        <header className="reveal">
           <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Artist</h2>
           <p className="mt-3 max-w-[52ch] text-base leading-relaxed">About me: who I am, what I build, and how I work.</p>
         </header>

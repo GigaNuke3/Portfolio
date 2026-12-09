@@ -153,7 +153,7 @@ export default function Resume() {
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Archive</h2>
-            <p className="mt-2 font-mono text-xs uppercase tracking-[0.3em]">Experience · Education</p>
+            <p className="mt-3 max-w-[52ch] text-base leading-relaxed">Experience · Education</p>
           </div>
           <a
             href="/catalogue"
@@ -164,7 +164,7 @@ export default function Resume() {
           </a>
         </div>
 
-        <h3 className="reveal mt-14 mb-4 font-mono text-xs uppercase tracking-[0.3em] text-ink/60">
+        <h3 className="reveal mt-12 mb-4 font-mono text-xs uppercase tracking-[0.3em] text-ink/60">
           Records of Practice
         </h3>
         {work.map((item) => (

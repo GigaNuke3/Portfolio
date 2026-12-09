@@ -15,7 +15,7 @@ export default function Projects() {
     >
       <div className="mx-auto max-w-6xl">
         <RoomLabel id="projects" />
-        <header className="reveal border-b-2 border-ink pb-6">
+        <header className="reveal">
           <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Works</h2>
           <p className="mt-3 max-w-[52ch] text-base leading-relaxed">Projects: the software and AI tools I&apos;ve built.</p>
         </header>
