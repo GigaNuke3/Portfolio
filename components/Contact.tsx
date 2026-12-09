@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import RoomLabel from "@/components/RoomLabel";
+import { roomAttrs } from "@/data/rooms";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -31,21 +32,17 @@ export default function Contact() {
 
   return (
     <section
-      id="contact"
-      data-room="VII"
-      data-room-name="The Exhibition Desk"
+      {...roomAttrs("contact")}
       data-sketch="<Contact />"
       className="relative px-6 py-24 text-center sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl text-left">
-        <RoomLabel room="VII" name="The Exhibition Desk" />
+        <RoomLabel id="contact" />
       </div>
       <h2 className="reveal font-display text-4xl uppercase sm:text-6xl">
         Leave a note at the desk.
       </h2>
-      <p className="reveal mt-4 font-mono text-xs uppercase tracking-[0.3em] text-ink">
-        Let&apos;s build something · Web Developer · AI Engineer
-      </p>
+      <p className="reveal mt-4 text-base leading-relaxed">Contact me: leave a note, or take the catalogue.</p>
 
       <ul className="reveal mt-10 flex flex-wrap justify-center gap-4 font-mono text-sm uppercase tracking-wide">
         <li>

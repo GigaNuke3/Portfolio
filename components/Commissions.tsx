@@ -1,4 +1,5 @@
 import RoomLabel from "@/components/RoomLabel";
+import { roomAttrs } from "@/data/rooms";
 
 const commissions = [
   {
@@ -37,18 +38,16 @@ const commissions = [
 export default function Commissions() {
   return (
     <section
-      id="services"
-      data-room="VI"
-      data-room-name="Commissions"
+      {...roomAttrs("services")}
       data-sketch="<Commissions />"
       className="relative border-b-4 border-ink px-6 py-24 sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <RoomLabel room="VI" name="Commissions" />
+        <RoomLabel id="services" />
         <header className="reveal">
           <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">Commissions</h2>
           <p className="mt-3 max-w-[52ch] text-base leading-relaxed">
-            Work currently open for commission. Each notice describes what can be built for you.
+            Services: work open for commission. Each notice describes what I can build for you.
           </p>
         </header>
 

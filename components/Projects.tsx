@@ -2,6 +2,7 @@ import Image from "next/image";
 import { projects } from "@/data/projects";
 import FeaturedProject from "@/components/FeaturedProject";
 import RoomLabel from "@/components/RoomLabel";
+import { roomAttrs } from "@/data/rooms";
 import Record from "@/components/Record";
 import Examine from "@/components/Examine";
 import Tilt from "@/components/Tilt";
@@ -9,18 +10,15 @@ import Tilt from "@/components/Tilt";
 export default function Projects() {
   return (
     <section
-      id="projects"
-      data-room="III"
-      data-room-name="The Works"
+      {...roomAttrs("projects")}
       data-sketch="<Projects />"
       className="relative border-b-4 border-ink px-6 py-24 sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <RoomLabel room="III" name="The Works" />
+        <RoomLabel id="projects" />
         <header className="reveal border-b-2 border-ink pb-6">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-ink/60">Exhibition 01 — Digital Works</p>
-          <h2 className="mt-3 font-display text-4xl uppercase tracking-tight sm:text-6xl">Selected Works</h2>
-          <p className="mt-2 font-mono text-xs uppercase tracking-[0.3em]">Software &amp; AI artifacts</p>
+          <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Works</h2>
+          <p className="mt-3 max-w-[52ch] text-base leading-relaxed">Projects: the software and AI tools I&apos;ve built.</p>
         </header>
 
         <div className="mt-12">

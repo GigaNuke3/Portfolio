@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { exhibits, type Exhibit, type ExhibitId } from "@/data/exhibits";
 import ExhibitDialog from "@/components/ExhibitDialog";
+import { roomAttrs } from "@/data/rooms";
 import cloudBackdrop from "@/assets/hero/cloud-backdrop.webp";
 import cloudVeil from "@/assets/hero/cloud-veil.webp";
 import dove from "@/assets/hero/dove.webp";
@@ -205,9 +206,7 @@ export default function Hero() {
 
   return (
     <div
-      id="home"
-      data-room="I"
-      data-room-name="Entrance"
+      {...roomAttrs("home")}
       data-sketch="<Hero />"
       ref={pinRef}
       className="relative h-screen w-full overflow-hidden bg-plaster"

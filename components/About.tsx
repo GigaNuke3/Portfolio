@@ -1,5 +1,6 @@
 import Image from "next/image";
 import RoomLabel from "@/components/RoomLabel";
+import { roomAttrs } from "@/data/rooms";
 import portrait from "@/assets/portrait.jpg";
 
 const plaques = [
@@ -33,19 +34,15 @@ const works = [
 export default function About() {
   return (
     <section
-      id="about"
-      data-room="II"
-      data-room-name="The Artist"
+      {...roomAttrs("about")}
       data-sketch="<About />"
       className="relative border-b-4 border-ink px-6 py-24 sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <RoomLabel room="II" name="The Artist" />
-        <header className="reveal flex items-end justify-between gap-4 border-b-2 border-ink pb-4">
-          <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">About Me</h2>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.3em] sm:block">
-            Biography
-          </span>
+        <RoomLabel id="about" />
+        <header className="reveal border-b-2 border-ink pb-4">
+          <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Artist</h2>
+          <p className="mt-3 max-w-[52ch] text-base leading-relaxed">About me: who I am, what I build, and how I work.</p>
         </header>
 
         <div className="mt-12 grid items-start gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">

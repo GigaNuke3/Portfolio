@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { skillCategories, type Specimen } from "@/data/skills";
 import RoomLabel from "@/components/RoomLabel";
+import { roomAttrs } from "@/data/rooms";
 
 const specimenId = (code: string, i: number) => `${code}·${String(i + 1).padStart(2, "0")}`;
 
@@ -15,19 +16,17 @@ export default function SkillsSection() {
 
   return (
     <section
-      id="skills"
-      data-room="V"
-      data-room-name="The Technical Collection"
+      {...roomAttrs("skills")}
       data-sketch="<SkillsSection />"
       className="relative border-b-4 border-ink px-6 py-24 sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <RoomLabel room="V" name="The Technical Collection" />
+        <RoomLabel id="skills" />
         <header className="reveal">
-          <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Technical Collection</h2>
+          <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Collection</h2>
           <p className="mt-3 max-w-[52ch] text-base leading-relaxed">
-            Every specimen is catalogued with its provenance. Hover or select one to read what it is,
-            how it&apos;s used, and where it appears in the works.
+            My skills, catalogued. Hover or select one to read what it is, how I use it, and where it
+            appears in the works.
           </p>
         </header>
 

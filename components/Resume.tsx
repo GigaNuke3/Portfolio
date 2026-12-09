@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { experience, type Experience } from "@/data/experience";
 import RoomLabel from "@/components/RoomLabel";
+import { roomAttrs } from "@/data/rooms";
 import Examine from "@/components/Examine";
 import Examination from "@/components/Examination";
 import MinimizeToggle from "@/components/MinimizeToggle";
@@ -161,14 +162,12 @@ export default function Resume() {
 
   return (
     <section
-      id="experience"
-      data-room="IV"
-      data-room-name="The Archive"
+      {...roomAttrs("experience")}
       data-sketch="<Resume />"
       className="relative border-b-4 border-ink px-6 py-24 sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <RoomLabel room="IV" name="The Archive" />
+        <RoomLabel id="experience" />
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className="font-display text-4xl uppercase tracking-tight sm:text-6xl">The Archive</h2>
