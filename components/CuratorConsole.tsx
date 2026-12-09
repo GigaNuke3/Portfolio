@@ -37,7 +37,7 @@ const HELP = [
   "ls artifacts         the works on display",
   "open <name>          walk to an artifact or room (e.g. open callama, open cobalt)",
   "exam                 grade a model's answer, the way the artist does at Cobalt",
-  "resume               the artist's résumé",
+  "catalogue (or resume)   the exhibition catalogue — the résumé",
   "contact              how to reach the curator",
   "ir                   toggle infrared reflectography",
   "clear                wipe the console",
@@ -80,9 +80,10 @@ function run(input: string): string[] {
       if (!goTo("#examination")) return ["exam: the examination room is closed"];
       window.dispatchEvent(new Event("museum:examine"));
       return ["walking to the examination… Model A is sitting the test."];
+    case "catalogue":
     case "resume":
-      window.open("/resume.pdf", "_blank", "noopener");
-      return ["opening résumé.pdf…"];
+      window.open("/catalogue", "_blank", "noopener");
+      return ["opening the catalogue…"];
     case "contact":
       return [artist.email, "or: open desk"];
     case "ir":

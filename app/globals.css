@@ -206,3 +206,86 @@ body::before {
   font: 11px var(--font-mono), monospace;
   letter-spacing: 0.15em;
 }
+
+/* Printing: the catalogue's plain edition (app/catalogue/PlainEdition.tsx) is the résumé on paper. */
+@page {
+  margin: 0.5in;
+  /* defining any margin box switches off the browser's own date/URL header and footer */
+  @top-center {
+    content: "";
+  }
+  @bottom-center {
+    content: "";
+  }
+}
+
+@media print {
+  body::before,
+  :root[data-ir] body::after {
+    display: none;
+  }
+  /* black ink on white paper, whatever the lights */
+  :root,
+  :root[data-theme="dark"],
+  :root[data-ir] {
+    --plaster: #fff;
+    --ink: #000;
+    color-scheme: light;
+  }
+}
+
+.plain-edition {
+  color: #000;
+  font: 10pt/1.35 Arial, Helvetica, sans-serif;
+}
+.plain-edition h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.plain-edition .plain-title {
+  margin-top: 2pt;
+  font-size: 11pt;
+}
+.plain-edition header p:last-child {
+  margin-top: 3pt;
+}
+.plain-edition h2 {
+  margin-top: 10pt;
+  padding-bottom: 1.5pt;
+  border-bottom: 0.75pt solid #000;
+  font-size: 11pt;
+  font-weight: 700;
+  break-after: avoid;
+}
+.plain-edition h3 {
+  margin-top: 6pt;
+  font-size: 10.5pt;
+  font-weight: 700;
+  break-after: avoid;
+}
+.plain-edition h2 + p,
+.plain-edition h2 + ul,
+.plain-edition h2 + .plain-entry h3,
+.plain-edition section > p {
+  margin-top: 4pt;
+}
+.plain-edition ul {
+  margin-top: 2pt;
+  padding-left: 13pt;
+  list-style: disc;
+}
+.plain-edition li + li {
+  margin-top: 1pt;
+}
+.plain-edition .plain-entry {
+  break-inside: avoid;
+}
+.plain-edition a {
+  color: inherit;
+  text-decoration: none;
+}
+/* the contact line wraps between its items, never inside an address */
+.plain-edition header a {
+  white-space: nowrap;
+}

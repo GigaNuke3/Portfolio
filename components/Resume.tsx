@@ -156,11 +156,11 @@ export default function Resume() {
             <p className="mt-2 font-mono text-xs uppercase tracking-[0.3em]">Experience · Education</p>
           </div>
           <a
-            href="/resume.pdf"
-            download
+            href="/catalogue"
+            data-cursor="Read"
             className="border-4 border-ink bg-ink px-4 py-2 font-mono text-sm uppercase tracking-wide text-plaster hover:bg-plaster hover:text-ink"
           >
-            Download Resume
+            Take the catalogue
           </a>
         </div>
 
