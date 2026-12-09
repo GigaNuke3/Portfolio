@@ -63,6 +63,7 @@ export default function Commissions() {
               </WallLabel>
               <a
                 href="#contact"
+                data-commission={c.title}
                 data-cursor="Commission"
                 className="justify-self-start border-2 border-ink px-4 py-1.5 font-mono text-xs uppercase tracking-wide hover:bg-ink hover:text-plaster md:justify-self-end"
               >

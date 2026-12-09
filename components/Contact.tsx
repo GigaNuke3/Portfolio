@@ -1,14 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import RoomLabel from "@/components/RoomLabel";
 import { roomAttrs } from "@/data/rooms";
 import { artist } from "@/data/artist";
+import { startNote } from "@/lib/commission";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+
+  // "Commission this" (Room VI) is a plain link here; with JS it also starts the note, keeping
+  // anything the visitor already wrote. It never sends anything.
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      const link = (e.target as Element | null)?.closest<HTMLElement>("[data-commission]");
+      const note = noteRef.current;
+      if (!link || !note) return;
+      const next = startNote(note.value, link.dataset.commission ?? "");
+      if (next !== null) note.value = next;
+      note.focus({ preventScroll: true }); // the walk to the Desk does the scrolling
+      note.setSelectionRange(note.value.length, note.value.length);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -74,59 +92,71 @@ export default function Contact() {
             Email
           </a>
         </li>
-        <li>
-          <a
-            href="/resume.pdf"
-            download
-            className="border-2 border-ink px-4 py-2 hover:bg-ink hover:text-plaster"
-          >
-            Resume
-          </a>
-        </li>
       </ul>
 
-      <form
-        onSubmit={handleSubmit}
-        className="mx-auto mt-10 flex max-w-xl flex-col gap-4 text-left"
-      >
-        <input
-          name="name"
-          required
-          placeholder="Your name"
-          className="border-4 border-ink bg-plaster px-4 py-3 font-mono placeholder:text-ink/60 focus:outline-none focus:ring-4 focus:ring-ink"
-        />
-        <input
-          name="email"
-          type="email"
-          required
-          placeholder="Your email"
-          className="border-4 border-ink bg-plaster px-4 py-3 font-mono placeholder:text-ink/60 focus:outline-none focus:ring-4 focus:ring-ink"
-        />
-        <textarea
-          name="message"
-          required
-          rows={5}
-          placeholder="Your note to the curator"
-          className="border-4 border-ink bg-plaster px-4 py-3 font-mono placeholder:text-ink/60 focus:outline-none focus:ring-4 focus:ring-ink"
-        />
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="brutal-shadow border-4 border-ink bg-ink px-6 py-3 font-mono uppercase tracking-wide text-plaster hover:bg-plaster hover:text-ink disabled:opacity-60"
-        >
-          {status === "sending" ? "Leaving note…" : "Leave note"}
-        </button>
-        {status === "sent" && (
-          <p className="font-mono text-sm text-ink">
-            Note received — thank you, I&apos;ll get back to you.
+      {/* The Desk's two exits: a note to the artist, or the catalogue to take away. */}
+      <div className="mx-auto mt-14 grid max-w-5xl gap-12 text-left md:grid-cols-2">
+        <div className="reveal">
+          <h3 className="font-display text-2xl uppercase tracking-tight sm:text-3xl">Leave a note</h3>
+          <form
+            onSubmit={handleSubmit}
+            className="mt-6 flex flex-col gap-4"
+          >
+            <input
+              name="name"
+              required
+              placeholder="Your name"
+              className="border-4 border-ink bg-plaster px-4 py-3 font-mono placeholder:text-ink/60 focus:outline-none focus:ring-4 focus:ring-ink"
+            />
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder="Your email"
+              className="border-4 border-ink bg-plaster px-4 py-3 font-mono placeholder:text-ink/60 focus:outline-none focus:ring-4 focus:ring-ink"
+            />
+            <textarea
+              ref={noteRef}
+              name="message"
+              required
+              rows={5}
+              placeholder="Your note to the curator"
+              className="border-4 border-ink bg-plaster px-4 py-3 font-mono placeholder:text-ink/60 focus:outline-none focus:ring-4 focus:ring-ink"
+            />
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="brutal-shadow border-4 border-ink bg-ink px-6 py-3 font-mono uppercase tracking-wide text-plaster hover:bg-plaster hover:text-ink disabled:opacity-60"
+            >
+              {status === "sending" ? "Leaving note…" : "Leave note"}
+            </button>
+            {status === "sent" && (
+              <p className="font-mono text-sm text-ink">
+                Note received — thank you, I&apos;ll get back to you.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="font-mono text-sm text-ink">
+                Something went wrong — try again in a moment.
+              </p>
+            )}
+          </form>
+        </div>
+
+        <div className="reveal md:border-l-2 md:border-ink md:pl-12">
+          <h3 className="font-display text-2xl uppercase tracking-tight sm:text-3xl">Take the catalogue</h3>
+          <p className="mt-6 max-w-[40ch] text-base leading-relaxed">
+            Every record, work and specimen in one booklet. Print it for a plain résumé.
           </p>
-        )}
-        {status === "error" && (
-          <p className="font-mono text-sm text-ink">
-            Something went wrong — try again in a moment.
-          </p>
-        )}
-      </form>
+          <a
+            href="/catalogue"
+            data-cursor="Read"
+            className="brutal-shadow mt-8 inline-block border-4 border-ink bg-plaster px-6 py-3 font-mono uppercase tracking-wide text-ink hover:bg-ink hover:text-plaster"
+          >
+            Open the catalogue →
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
