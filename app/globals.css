@@ -26,8 +26,11 @@
   --ink: #000000;
 }
 
-* {
-  border-color: var(--ink);
+/* Inked borders by default, layered so Tailwind's border colours (border-ink/30…) still win. */
+@layer base {
+  * {
+    border-color: var(--ink);
+  }
 }
 
 body {

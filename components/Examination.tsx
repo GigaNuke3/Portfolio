@@ -110,10 +110,9 @@ export default function Examination() {
               />
             </span>
             .
-            {/* border colour needs "!": globals.css inks every border outside Tailwind's layers, which beats utilities */}
             <span
               aria-hidden
-              className={`pointer-events-none absolute -bottom-14 right-0 z-10 md:-bottom-9 -rotate-[8deg] border-4 border-[#C8102E]! bg-plaster/80 px-3 py-0.5 font-display text-2xl uppercase tracking-wide text-[#C8102E] transition duration-200 ease-in motion-reduce:transition-none ${stamped ? "scale-100 opacity-100" : "scale-150 opacity-0"}`}
+              className={`pointer-events-none absolute -bottom-14 right-0 z-10 md:-bottom-9 -rotate-[8deg] border-4 border-[#C8102E] bg-plaster/80 px-3 py-0.5 font-display text-2xl uppercase tracking-wide text-[#C8102E] transition duration-200 ease-in motion-reduce:transition-none ${stamped ? "scale-100 opacity-100" : "scale-150 opacity-0"}`}
             >
               2 / 3 · Fail
             </span>
