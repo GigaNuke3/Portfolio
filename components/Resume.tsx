@@ -5,24 +5,13 @@ import { roomAttrs } from "@/data/rooms";
 import Examine from "@/components/Examine";
 import Examination from "@/components/Examination";
 import MinimizeToggle from "@/components/MinimizeToggle";
+import WallLabel from "@/components/WallLabel";
 
-function Catalogue({ item }: { item: Experience }) {
+function Catalogue({ item, children }: { item: Experience; children?: React.ReactNode }) {
   return (
-    <>
-      <p className="font-mono text-[10px] tracking-[0.3em] text-ink/50 md:absolute md:right-0 md:top-0">
-        {item.accession}
-      </p>
-      <dl className="mt-2 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[12rem_minmax(0,1fr)] md:mt-0">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">Role</dt>
-        <dd className="font-display text-lg uppercase leading-tight">{item.role}</dd>
-        <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">Institution</dt>
-        <dd>{item.org}</dd>
-        <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">Period</dt>
-        <dd>{item.period}</dd>
-        <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">Technological Period</dt>
-        <dd className="font-mono text-xs uppercase tracking-[0.15em]">{item.tech}</dd>
-      </dl>
-    </>
+    <WallLabel size="lg" as="h4" number={item.accession} title={item.role} object={`${item.org} · ${item.period}`} medium={item.tech}>
+      {children}
+    </WallLabel>
   );
 }
 
@@ -101,12 +90,7 @@ function Acquisition({ item }: { item: Experience }) {
 
       <div className="hidden items-center gap-4 group-data-[minimized]/frame:flex">
         {item.logo && <Image src={item.logo.image} alt="" className="h-10 w-auto sm:h-12" />}
-        <div className="min-w-0">
-          <p className="font-display text-lg uppercase leading-tight">{item.role}</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">
-            {item.org.split(" · ")[0]} · {item.period}
-          </p>
-        </div>
+        <WallLabel size="sm" as="h4" className="min-w-0 flex-1" title={item.role} object={`${item.org.split(" · ")[0]} · ${item.period}`} />
       </div>
 
       <Fold>
@@ -141,9 +125,7 @@ function Ledger({ items }: { items: Experience[] }) {
           <p className="font-display text-5xl leading-none tracking-tight sm:text-6xl">{item.mark}</p>
 
           <div className="relative">
-            <Catalogue item={item} />
-
-            {item.summary && <p className="mt-4 text-sm">{item.summary}</p>}
+            <Catalogue item={item}>{item.summary}</Catalogue>
             {item.bullets && (
               <Examine label="Read the record" closeLabel="Close the record" cursor="Read">
                 <Bullets items={item.bullets} />

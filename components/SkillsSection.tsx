@@ -4,15 +4,16 @@ import { useState } from "react";
 import { skillCategories, type Specimen } from "@/data/skills";
 import RoomLabel from "@/components/RoomLabel";
 import { roomAttrs } from "@/data/rooms";
+import WallLabel from "@/components/WallLabel";
 
 const specimenId = (code: string, i: number) => `${code}·${String(i + 1).padStart(2, "0")}`;
 
 const first = skillCategories[0];
 const initialIndex = Math.max(0, first.items.findIndex((s) => s.name.startsWith("Ollama")));
-const initial = { specimen: first.items[initialIndex], id: specimenId(first.code, initialIndex) };
+const initial = { specimen: first.items[initialIndex], id: specimenId(first.code, initialIndex), category: first.category };
 
 export default function SkillsSection() {
-  const [active, setActive] = useState<{ specimen: Specimen; id: string }>(initial);
+  const [active, setActive] = useState<{ specimen: Specimen; id: string; category: string }>(initial);
 
   return (
     <section
@@ -35,8 +36,7 @@ export default function SkillsSection() {
             aria-live="polite"
             className="sticky top-[7.5rem] z-10 border-2 border-ink bg-plaster p-5 lg:order-2"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-ink/60">Specimen {active.id}</p>
-            <h3 className="mt-2 font-display text-xl uppercase leading-tight">{active.specimen.name}</h3>
+            <WallLabel number={active.id} title={active.specimen.name} object={active.category} />
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/60">What it is</dt>
@@ -73,7 +73,7 @@ export default function SkillsSection() {
                   {group.items.map((item, i) => {
                     const id = specimenId(group.code, i);
                     const isActive = active.id === id;
-                    const select = () => setActive({ specimen: item, id });
+                    const select = () => setActive({ specimen: item, id, category: group.category });
                     return (
                       <li key={item.name}>
                         <button

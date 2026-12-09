@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import type { Exhibit } from "@/data/exhibits";
+import WallLabel from "@/components/WallLabel";
 
 export default function ExhibitDialog({ exhibit, onClose }: { exhibit: Exhibit | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -32,17 +33,9 @@ export default function ExhibitDialog({ exhibit, onClose }: { exhibit: Exhibit |
             placeholder="blur"
             className="brutal-shadow-sm mx-auto mb-6 h-auto max-h-[40vh] w-auto max-w-full border-2 border-ink"
           />
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60">
-            Exhibit No. {exhibit.no}
-          </p>
-          <h3 className="mt-2 font-display text-2xl uppercase">{exhibit.title}</h3>
-          <p className="mt-1 font-mono text-xs italic text-ink/60">{exhibit.after}</p>
+          <WallLabel number={`Exhibit ${exhibit.no}`} title={exhibit.title} object={exhibit.after} medium={exhibit.medium} />
           <p className="mt-5 border-l-4 border-ink pl-4 text-lg leading-snug">{exhibit.meaning}</p>
           <p className="mt-5 text-sm leading-relaxed">{exhibit.plaque}</p>
-          <dl className="mt-5 flex gap-4 border-t border-ink pt-3 text-sm">
-            <dt className="font-mono text-xs uppercase tracking-[0.2em] text-ink/60">Medium</dt>
-            <dd>{exhibit.medium}</dd>
-          </dl>
           <div className="mt-6 flex items-center justify-between gap-4">
             <a
               href={exhibit.target}

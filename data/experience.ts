@@ -89,7 +89,7 @@ export const experience: Experience[] = [
     accession: "ACC. EDU-01",
     role: "Bachelor of Science in Information Technology",
     org: "Polytechnic University of the Philippines · Bansud Campus, Oriental Mindoro",
-    period: "Graduated",
+    period: "Graduated 2026",
     tech: "Information Technology",
     summary: "BSIT graduate.",
   },

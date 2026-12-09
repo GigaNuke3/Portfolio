@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { exhibits, type Exhibit, type ExhibitId } from "@/data/exhibits";
 import ExhibitDialog from "@/components/ExhibitDialog";
+import WallLabel from "@/components/WallLabel";
 import { roomAttrs } from "@/data/rooms";
 import { artist } from "@/data/artist";
 import cloudBackdrop from "@/assets/hero/cloud-backdrop.webp";
@@ -61,11 +62,9 @@ function Painting({
             labelAbove ? "bottom-full mb-3" : "top-full mt-3"
           }`}
         >
-          <span className="block font-mono text-[9px] uppercase tracking-[0.25em] text-ink/60">
-            No. {exhibit.no} · {exhibit.after}
-          </span>
-          <span className="mt-0.5 block font-display text-sm uppercase leading-tight text-ink">{exhibit.title}</span>
-          <span className="mt-0.5 block text-xs text-ink">{exhibit.meaning}</span>
+          <WallLabel size="sm" as="span" number={`Exhibit ${exhibit.no}`} title={exhibit.title} object={exhibit.after}>
+            {exhibit.meaning}
+          </WallLabel>
         </span>
       </span>
     </button>

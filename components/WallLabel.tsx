@@ -32,9 +32,9 @@ export default function WallLabel({
   const Box = Title === "span" ? "span" : "div";
   const Line = Title === "span" ? "span" : "p";
   return (
-    <Box data-wall-label className={`block ${className}`}>
-      {/* the number sits above the title on phones, on its line from sm up */}
-      <Box className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+    <Box data-wall-label className={`@container block ${className}`}>
+      {/* the number sits above the title in a narrow label (phones, panels, hover labels), on its line from 24rem */}
+      <Box className="flex flex-col gap-1 @sm:flex-row @sm:items-baseline @sm:gap-4">
         {number && <span className={`block shrink-0 font-mono uppercase tracking-[0.3em] text-ink/60 ${t.number}`}>{number}</span>}
         <Title className={`block min-w-0 break-words font-display uppercase leading-none tracking-tight ${t.title}`}>{title}</Title>
       </Box>

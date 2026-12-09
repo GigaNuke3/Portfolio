@@ -28,7 +28,7 @@ export const exhibits = {
       "Axie Flash's cloud AI tier calls DeepSeek to paint flashcards from your own notes, images, and documents.",
     medium: "Kotlin · Jetpack Compose · Laravel · DeepSeek API",
     target: "#artifact-axie-flash",
-    targetLabel: "Go to Artifact 01 — Axie Flash",
+    targetLabel: "See Axie Flash in Room III",
   },
   chatgpt: {
     image: chatgpt,
@@ -52,7 +52,7 @@ export const exhibits = {
       "Callama remembers. Its subject-based memory keeps each conversation's context — retrieved by embeddings, on your own machine, with local models.",
     medium: "Electron · Ollama · SQLite · Embeddings",
     target: "#artifact-callama",
-    targetLabel: "Go to Artifact 02 — Callama",
+    targetLabel: "See Callama in Room III",
   },
   gemini: {
     image: gemini,
@@ -64,7 +64,7 @@ export const exhibits = {
       "The AI engineering practice: embeddings, vector search, prompt engineering, local models through Ollama, and the Google Gemini API.",
     medium: "LLMs · Embeddings · Ollama · Gemini API",
     target: "#skills",
-    targetLabel: "Enter the Technical Collection",
+    targetLabel: "Enter Room V · The Collection",
   },
 } satisfies Record<string, Exhibit>;
 
