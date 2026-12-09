@@ -15,10 +15,20 @@ export function scrollToTarget(target: string | HTMLElement): boolean {
     // Lenis would measure against its own scroll position, which lags right after the browser re-anchors
     // the page (a frame above the view unfolding), so measure against the live one and hand it a number.
     const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-    lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY - margin);
+    lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY - margin - pendingReveal(el));
   } else {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
   return true;
+}
+
+// How far unplayed reveals (lib/scrollReveal: rise 40px into place) hold a target below where it will rest.
+// Only reveals count: the Entrance's pin also translates, and there the translated spot is the right one.
+function pendingReveal(el: HTMLElement) {
+  let offset = 0;
+  for (let node = el.closest<HTMLElement>(".reveal"); node; node = node.parentElement?.closest<HTMLElement>(".reveal") ?? null) {
+    offset += new DOMMatrixReadOnly(getComputedStyle(node).transform).m42;
+  }
+  return offset;
 }

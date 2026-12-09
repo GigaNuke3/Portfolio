@@ -24,7 +24,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       className="whitespace-nowrap border-2 border-ink px-2 py-0.5 text-ink hover:bg-ink hover:text-plaster"
     >
-      {theme === "light" ? "Dark Mode" : "Light Mode"}
+      {theme === "light" ? "Lights off" : "Lights on"}
     </button>
   );
 }

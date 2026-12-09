@@ -92,6 +92,13 @@ body {
   }
 }
 
+/* With no JS nothing fades the header in, and it carries the menu and map: show it from the start. */
+@media (scripting: none) {
+  header.pre-anim {
+    opacity: 1;
+  }
+}
+
 /* The sprite hops in two frames, like the 8-bit thing it is. */
 @keyframes sprite-bob {
   to {
