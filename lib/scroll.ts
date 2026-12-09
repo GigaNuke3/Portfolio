@@ -23,6 +23,18 @@ export function scrollToTarget(target: string | HTMLElement): boolean {
   return true;
 }
 
+// Walks to a record the way the console and the tour do: opens its folded record (<details>), unfolds
+// a minimized frame around it, then walks there. False if the target isn't on the page.
+export function walkTo(hash: string): boolean {
+  const el = document.querySelector<HTMLElement>(hash);
+  if (!el) return false;
+  const record = el.querySelector("details");
+  if (record) record.open = true;
+  // a minimized frame unfolds before the walk
+  el.closest("[data-minimized]")?.querySelector<HTMLButtonElement>("[data-minimize]")?.click();
+  return scrollToTarget(el);
+}
+
 // How far unplayed reveals (lib/scrollReveal: rise 40px into place) hold a target below where it will rest.
 // Only reveals count: the Entrance's pin also translates, and there the translated spot is the right one.
 function pendingReveal(el: HTMLElement) {

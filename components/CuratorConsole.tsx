@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toggleIR } from "@/lib/ir";
-import { scrollToTarget } from "@/lib/scroll";
+import { walkTo } from "@/lib/scroll";
 import { artist } from "@/data/artist";
 import { works } from "@/data/projects";
 
@@ -37,6 +37,7 @@ const HELP = [
   "ls artifacts         the works on display",
   "open <name>          walk to an artifact or room (e.g. open callama, open cobalt)",
   "exam                 grade a model's answer, the way the artist does at Cobalt",
+  "tour                 the guided tour, at your own pace",
   "catalogue (or resume)   the exhibition catalogue — the résumé",
   "contact              how to reach the curator",
   "ir                   toggle infrared reflectography",
@@ -44,16 +45,6 @@ const HELP = [
 ];
 
 let noteLogged = false;
-
-function goTo(hash: string) {
-  const el = document.querySelector<HTMLElement>(hash);
-  if (!el) return false;
-  const record = el.querySelector("details");
-  if (record) record.open = true;
-  // a minimized frame unfolds before the walk
-  el.closest("[data-minimized]")?.querySelector<HTMLButtonElement>("[data-minimize]")?.click();
-  return scrollToTarget(el);
-}
 
 function run(input: string): string[] {
   const [cmd, ...args] = input.trim().split(/\s+/);
@@ -74,12 +65,15 @@ function run(input: string): string[] {
     case "open": {
       const hash = destinations[arg];
       if (!hash) return [`open: no such artifact or room: ${arg || "(none)"} — try 'ls artifacts'`];
-      return goTo(hash) ? [`walking to ${arg}…`] : [`open: ${arg} is not on display right now`];
+      return walkTo(hash) ? [`walking to ${arg}…`] : [`open: ${arg} is not on display right now`];
     }
     case "exam":
-      if (!goTo("#examination")) return ["exam: the examination room is closed"];
+      if (!walkTo("#examination")) return ["exam: the examination room is closed"];
       window.dispatchEvent(new Event("museum:examine"));
       return ["walking to the examination… Model A is sitting the test."];
+    case "tour":
+      window.dispatchEvent(new Event("museum:tour"));
+      return ["the tour begins in Room II…"];
     case "catalogue":
     case "resume":
       window.open("/catalogue", "_blank", "noopener");
@@ -137,6 +131,13 @@ export default function CuratorConsole() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  // The guided tour takes the bottom of the screen: the console steps aside for it.
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener("museum:tour", close);
+    return () => window.removeEventListener("museum:tour", close);
+  }, []);
+
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [lines]);
@@ -149,7 +150,8 @@ export default function CuratorConsole() {
       setLines([]);
       return;
     }
-    setLines((prev) => [...prev, `> ${input}`, ...run(input)]);
+    const output = run(input); // commands act (walk, open, start the tour): never inside a state updater
+    setLines((prev) => [...prev, `> ${input}`, ...output]);
   }
 
   if (!open) return null;

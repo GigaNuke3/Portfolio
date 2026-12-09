@@ -1,6 +1,7 @@
 "use client";
 
 import PlanDrawing from "@/components/PlanDrawing";
+import TourButton from "@/components/TourButton";
 import { rooms } from "@/data/rooms";
 import { useCurrentRoom } from "@/lib/useCurrentRoom";
 
@@ -44,6 +45,10 @@ export default function MapSheet() {
               Close ×
             </button>
           </div>
+
+          <TourButton className="mt-6 border-2 border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-[0.2em] hover:bg-ink hover:text-plaster">
+            Take the guided tour
+          </TourButton>
 
           <div className="mt-8">
             <PlanDrawing current={current} cell={44} />

@@ -1,3 +1,5 @@
+import TourButton from "@/components/TourButton";
+
 const shortcuts: [string, string][] = [
   ["`", "Open the curator's console"],
   ["I", "Infrared — see the exhibition's underdrawing"],
@@ -39,6 +41,9 @@ export default function VisitorGuide() {
             </div>
           ))}
         </dl>
+        <TourButton className="mt-5 block w-full border-2 border-ink px-3 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:bg-ink hover:text-plaster">
+          Take the guided tour
+        </TourButton>
         <button
           type="button"
           popoverTarget="visitor-guide"

@@ -12,6 +12,7 @@ import FloorPlan from "@/components/FloorPlan";
 import Cursor from "@/components/Cursor";
 import CuratorConsole from "@/components/CuratorConsole";
 import SmoothScroll from "@/components/SmoothScroll";
+import Tour from "@/components/Tour";
 
 // The tour route: Entrance → Artist → Works → Archive → Collection → Commissions → Desk.
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
         <Contact />
       </RevealScope>
       <FloorPlan />
+      <Tour />
       <CuratorConsole />
       <Cursor />
       <SmoothScroll />
